@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulary</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <strong>Formulary</strong>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#formulas">All Formulas</a>
+    <a href="#add">Add Formula</a>
+  </nav>
+
+  <main>
+    <!-- Only one of these sections is visible at a time -->
+    <section id="dashboard">
+      <h1>Welcome to Formulary.</h1>
+      <div class="stats">
+        <p><b id="total"></b> saved formulas</p>
+        <p><b id="subjectCount"></b> subjects</p>
+      </div>
+      <a class="button primary" href="#add">Add formula</a>
+      <h2>Recently added</h2>
+      <div id="recent" class="grid"></div>
+    </section>
+
+    <section id="formulas">
+      <h1>All formulas</h1>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search formulas" aria-label="Search formulas">
+        <select id="filter" aria-label="Filter by subject"></select>
+      </div>
+      <div id="list" class="grid"></div>
+    </section>
+
+    <section id="add">
+      <h1 id="formTitle">Add formula</h1>
+      <form id="form">
+        <label>Formula name * <input name="name" required></label>
+        <label>Subject * <input name="subject" list="subjects" required></label>
+        <datalist id="subjects"></datalist>
+        <label>Topic <input name="topic"></label>
+        <label>Mathematical expression * <input name="expression" required placeholder="e.g. A = πr²"></label>
+        <p class="symbols">Insert: <span id="symbols"></span></p>
+        <label>Explanation <textarea name="explanation"></textarea></label>
+        <label>Variable definitions <textarea name="variables"></textarea></label>
+        <label>Worked example <textarea name="example"></textarea></label>
+        <label>Personal notes <textarea name="notes"></textarea></label>
+        <div class="actions">
+          <button class="primary">Save formula</button>
+          <a class="button" href="#formulas">Cancel</a>
+        </div>
+      </form>
+    </section>
+
+    <section id="details"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
